@@ -70,11 +70,11 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // ---------------------------------------------------------------------------
 
 const digest = (label) =>
-  crypto.createHash('sha256').update(`stellar-tags:seed:${label}`).digest();
+  crypto.createHash('sha256').update(`soroban-pay:seed:${label}`).digest();
 
 const stellarAddress = (label) => StrKey.encodeEd25519PublicKey(digest(`address:${label}`));
 
-const UUID_NAMESPACE = uuidv5('seed.stellar-tags.local', uuidv5.DNS);
+const UUID_NAMESPACE = uuidv5('seed.soroban-pay.local', uuidv5.DNS);
 const stableId = (label) => uuidv5(label, UUID_NAMESPACE);
 
 // Anchored rather than relative to now so createdAt does not churn between runs.
@@ -187,7 +187,7 @@ const buildWebhooks = (users, now = Date.now()) => {
   return owners.map((owner, index) => ({
     id: stableId(`webhook:${index}`),
     username: owner.username,
-    url: `https://webhook-${index}.merchant.localhost/stellar-tags`,
+    url: `https://webhook-${index}.merchant.localhost/soroban-pay`,
     // Same shape as the 32 random bytes the register endpoint issues.
     secret: digest(`webhook-secret:${index}`).toString('hex'),
     events: index % 3 === 0 ? ['payment.received'] : ['*'],

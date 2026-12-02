@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import freighterApi from '@stellar/freighter-api';
 import toast from 'react-hot-toast';
-import { Client as PaymentRouterClient, networks } from '@stellar-tags/payment-router';
+import { Client as PaymentRouterClient, networks } from '@soroban-pay/payment-router';
 import { useLatencyTracker } from '../useLatencyTracker';
 import LatencyGauge from '../LatencyGauge';
 import NetworkBadge from '../NetworkBadge';

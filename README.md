@@ -1,6 +1,6 @@
-# Stellar Tags
+# SorobanPay
 
-Stellar Tags is a payment platform that combines a Soroban smart contract, a Node.js server, and a React dashboard. It is structured as a small mono-repo so each piece can be developed and deployed independently while still working together as a single product.
+SorobanPay is a payment platform that combines a Soroban smart contract, a Node.js server, and a React dashboard. It is structured as a small mono-repo so each piece can be developed and deployed independently while still working together as a single product.
 
 ## What is inside
 
@@ -164,7 +164,7 @@ DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
 For a typical local install that becomes, for example:
 
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/stellar_tags?schema=public"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/soroban_pay?schema=public"
 ```
 
 The server appends Prisma connection-pool limits to `DATABASE_URL` at startup
@@ -189,7 +189,7 @@ Or a single container, if you want nothing else:
 
 ```bash
 docker run --name stellar-postgres -e POSTGRES_PASSWORD=postgres \
-  -e POSTGRES_DB=stellar_tags -p 5432:5432 -d postgres:16
+  -e POSTGRES_DB=soroban_pay -p 5432:5432 -d postgres:16
 ```
 
 Useful Prisma commands (run from `stellar-payment-platform/`):
@@ -279,7 +279,7 @@ npm run generate:bindings
 ```
 
 The result is committed to `packages/types` and consumed by the frontend as
-`@stellar-tags/payment-router` (a `file:` dependency). The `bindings-check` CI
+`@soroban-pay/payment-router` (a `file:` dependency). The `bindings-check` CI
 job fails the build if the checked-in bindings ever drift from the contract
 ABI.
 
@@ -288,7 +288,7 @@ export** rather than a single class instance, so bundlers can tree-shake
 contract methods the dashboard never calls. Import only what you use:
 
 ```ts
-import { get_refund_balance } from '@stellar-tags/payment-router';
+import { get_refund_balance } from '@soroban-pay/payment-router';
 ```
 
 Importing one method no longer pulls the rest of the binding module into the
@@ -298,7 +298,7 @@ Vite bundle.
 
 Every webhook delivery includes an HMAC-SHA256 signature in the
 `X-Webhook-Signature` header (and the backward-compatible alias
-`X-Stellar-Tags-Signature`). Merchants must verify this signature before
+`X-SorobanPay-Signature`). Merchants must verify this signature before
 trusting the payload.
 
 See [docs/webhook-signature-verification.md](docs/webhook-signature-verification.md)
@@ -669,7 +669,7 @@ and application logs are unchanged.
 
 Prometheus scrape endpoint, served in the Prometheus text format. Exempt from the
 rate limiter so a scraper on a fixed interval is never throttled.
-- **Returns:** all metrics below, prefixed `stellar_tags_`.
+- **Returns:** all metrics below, prefixed `soroban_pay_`.
 - **Status Codes:** `200 OK`.
 
 | Metric | Type | Description |
@@ -701,7 +701,7 @@ rule_files:
 
 | Alert | Expression | For | Meaning |
 | --- | --- | --- | --- |
-| `StellarTagsDBPoolWaiting` | `stellar_tags_db_pool_queries_waiting > 5` | `30s` | Queries are queuing for a free DB connection; the pool is saturated and query timeouts are imminent. |
+| `SorobanPayDBPoolWaiting` | `soroban_pay_db_pool_queries_waiting > 5` | `30s` | Queries are queuing for a free DB connection; the pool is saturated and query timeouts are imminent. |
 
 The alert is annotated with a summary and runbook hint, and carries a
 `severity: warning` label so it can be routed by severity. To create the same

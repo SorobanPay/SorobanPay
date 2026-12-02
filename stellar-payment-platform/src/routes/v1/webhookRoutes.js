@@ -55,7 +55,7 @@ const normalizeWebhookEvents = (input) => {
   return events;
 };
 const getWebhookSecret = (req) => {
-  const headerValue = req.get ? req.get('X-Webhook-Secret') || req.get('X-Stellar-Tags-Secret') : '';
+  const headerValue = req.get ? req.get('X-Webhook-Secret') || req.get('X-SorobanPay-Secret') : '';
   const body = req.body && typeof req.body === 'object' ? req.body : {};
   const secret = typeof body.secret === 'string' ? body.secret : (typeof body.webhookSecret === 'string' ? body.webhookSecret : headerValue);
   return typeof secret === 'string' && secret.trim() ? secret.trim() : '';
@@ -104,7 +104,7 @@ router.post('/webhooks/verify-test', asyncHandler(async (req, res, next) => {
    }
 
    const signatureHeader = normalizeSignature(
-     req.get ? (req.get('X-Webhook-Signature') || req.get('X-Stellar-Tags-Signature') || req.body?.signature) : (req.body?.signature || '')
+     req.get ? (req.get('X-Webhook-Signature') || req.get('X-SorobanPay-Signature') || req.body?.signature) : (req.body?.signature || '')
    );
    if (!signatureHeader) {
      return res.status(400).json({

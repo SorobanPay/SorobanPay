@@ -21,7 +21,7 @@ const { DEPRECATIONS, HEADER_DEPRECATIONS } = require('../config/deprecations');
 
 // Canonical webhook signature header and its deprecated backward-compatible alias.
 const WEBHOOK_SIGNATURE_HEADER = 'x-webhook-signature';
-const WEBHOOK_SIGNATURE_ALIAS_HEADER = 'x-stellar-tags-signature';
+const WEBHOOK_SIGNATURE_ALIAS_HEADER = 'x-soroban-pay-signature';
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -87,7 +87,7 @@ const resetAliasDeprecationLogger = () => loggedAliasKeys.clear();
 
 /**
  * Emits a deprecation warning when a request supplies the deprecated
- * X-Stellar-Tags-Signature alias header but omits the canonical
+ * X-SorobanPay-Signature alias header but omits the canonical
  * X-Webhook-Signature header.
  *
  * @param {object} req Express request.

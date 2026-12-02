@@ -36,13 +36,13 @@
 const DEPRECATIONS = [
   {
     kind: 'header',
-    header: 'X-Stellar-Tags-Signature',
+    header: 'X-SorobanPay-Signature',
     canonical: 'X-Webhook-Signature',
     deprecatedSince: '2026-08-29',
     sunsetDate: '2027-06-30',
     removalVersion: 'v3.0.0',
     documentation:
-      'https://docs.stellar-tags.example/deprecations/webhook-signature-header',
+      'https://docs.soroban-pay.example/deprecations/webhook-signature-header',
   },
   {
     method: 'GET',
@@ -50,7 +50,7 @@ const DEPRECATIONS = [
     deprecatedSince: '2026-08-29',
     sunsetDate: '2027-02-28',
     replacement: '/api/v2/lookup',
-    documentation: 'https://docs.stellar-tags.example/deprecations/lookup',
+    documentation: 'https://docs.soroban-pay.example/deprecations/lookup',
   },
   {
     method: 'GET',
@@ -58,7 +58,7 @@ const DEPRECATIONS = [
     deprecatedSince: '2026-08-29',
     sunsetDate: '2027-01-31',
     replacement: '/api/v2/stats',
-    documentation: 'https://docs.stellar-tags.example/deprecations/stats',
+    documentation: 'https://docs.soroban-pay.example/deprecations/stats',
   },
   {
     method: 'POST',
@@ -66,7 +66,7 @@ const DEPRECATIONS = [
     deprecatedSince: '2026-08-29',
     sunsetDate: '2027-03-31',
     replacement: '/api/v2/payments/bulk',
-    documentation: 'https://docs.stellar-tags.example/deprecations/bulk-payments',
+    documentation: 'https://docs.soroban-pay.example/deprecations/bulk-payments',
   },
 ];
 

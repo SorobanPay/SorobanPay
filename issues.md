@@ -1,4 +1,4 @@
-# Stellar Tags — GitHub Issues
+# SorobanPay — GitHub Issues
 
 ---
 
@@ -167,7 +167,7 @@ The `/health` endpoint checks whether Postgres is reachable with a `SELECT 1` bu
 ## Issue #8: `POST /register` allows reserved system usernames (e.g. `admin`, `root`, `support`)
 
 **Summary:**
-There is no blocklist preventing registration of usernames that could be confused with platform or system accounts. A malicious actor could register `admin*stellartags.com` and use it to phish users. The zod schema for registration should reject a configurable list of reserved names with a `FORBIDDEN` error. This is a security hardening measure with low implementation cost.
+There is no blocklist preventing registration of usernames that could be confused with platform or system accounts. A malicious actor could register `admin*sorobanpay.com` and use it to phish users. The zod schema for registration should reject a configurable list of reserved names with a `FORBIDDEN` error. This is a security hardening measure with low implementation cost.
 
 **Scope of Work:**
 - Define `RESERVED_USERNAMES` array in `src/schemas/index.js`
@@ -292,7 +292,7 @@ The webhook signature in `X-Webhook-Signature` is computed over the raw payload 
 
 **Out of Scope:**
 - Changing the secret rotation mechanism
-- Modifying the backward-compatible `X-Stellar-Tags-Signature` alias
+- Modifying the backward-compatible `X-SorobanPay-Signature` alias
 
 **Acceptance Criteria:**
 - [ ] Every delivery includes `X-Webhook-Timestamp` with a Unix timestamp
@@ -2365,7 +2365,7 @@ The TypeScript bindings in `packages/types/src/index.ts` export the contract's f
 - Frontend error handling implementation
 
 **Acceptance Criteria:**
-- [ ] `ContractError` type is exported from `@stellar-tags/payment-router`
+- [ ] `ContractError` type is exported from `@soroban-pay/payment-router`
 - [ ] TypeScript compiles without errors in `packages/types/`
 - [ ] At least the known error variants (`InvalidAmount`, `Unauthorized`) are typed
 - [ ] `tsconfig.json` `strict` mode passes with the new exports
@@ -2857,7 +2857,7 @@ The system allows creating webhooks via the registration flow and lists them, bu
 
 ---
 
-## Issue #125: `docs/api-collections/Stellar-Tags-API.postman_collection.json` is missing admin and activity endpoints
+## Issue #125: `docs/api-collections/SorobanPay-API.postman_collection.json` is missing admin and activity endpoints
 
 **Summary:**
 The Postman collection in `docs/api-collections/` covers only the core endpoints (`/federation`, `/register`, `/lookup`). The admin export, routing stats, audit logs, activity trail, and metrics endpoints are absent. Contributors and integration partners using the collection for testing cannot test these endpoints without building requests from scratch. The collection must be updated to include all documented endpoints.

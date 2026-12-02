@@ -110,18 +110,18 @@ describe('Prometheus Metrics Endpoint', () => {
       const response = await request(app).get('/metrics');
       const metricsText = response.text;
       // Check for default Node.js metrics with our prefix
-      expect(metricsText).toMatch(/stellar_tags_nodejs_|stellar_tags_process_/);
+      expect(metricsText).toMatch(/soroban_pay_nodejs_|soroban_pay_process_/);
     });
 
     test('should contain Redis and database connection gauges', async () => {
       const response = await request(app).get('/metrics');
       const metricsText = response.text;
 
-      expect(metricsText).toContain('stellar_tags_redis_connections_active');
-      expect(metricsText).toContain('stellar_tags_db_pool_connections_open');
-      expect(metricsText).toContain('stellar_tags_db_pool_connections_busy');
-      expect(metricsText).toContain('stellar_tags_db_pool_connections_idle');
-      expect(metricsText).toContain('stellar_tags_db_pool_queries_waiting');
+      expect(metricsText).toContain('soroban_pay_redis_connections_active');
+      expect(metricsText).toContain('soroban_pay_db_pool_connections_open');
+      expect(metricsText).toContain('soroban_pay_db_pool_connections_busy');
+      expect(metricsText).toContain('soroban_pay_db_pool_connections_idle');
+      expect(metricsText).toContain('soroban_pay_db_pool_queries_waiting');
     });
 
     test('should contain custom request counter metric', async () => {
@@ -130,7 +130,7 @@ describe('Prometheus Metrics Endpoint', () => {
       
       const response = await request(app).get('/metrics');
       const metricsText = response.text;
-      expect(metricsText).toContain('stellar_tags_http_requests_total');
+      expect(metricsText).toContain('soroban_pay_http_requests_total');
     });
 
     test('should contain custom request duration histogram metric', async () => {
@@ -139,7 +139,7 @@ describe('Prometheus Metrics Endpoint', () => {
       
       const response = await request(app).get('/metrics');
       const metricsText = response.text;
-      expect(metricsText).toContain('stellar_tags_http_request_duration_seconds');
+      expect(metricsText).toContain('soroban_pay_http_request_duration_seconds');
     });
 
     test('should track multiple requests with counter increment', async () => {
@@ -152,9 +152,9 @@ describe('Prometheus Metrics Endpoint', () => {
       const metricsText = response.text;
       
       // The counter should be present and have recorded requests
-      expect(metricsText).toContain('stellar_tags_http_requests_total');
+      expect(metricsText).toContain('soroban_pay_http_requests_total');
       // Check that counter has labels including GET, /health, and status 200
-      expect(metricsText).toMatch(/stellar_tags_http_requests_total.*method="GET".*route="\/health".*status_code="200"/);
+      expect(metricsText).toMatch(/soroban_pay_http_requests_total.*method="GET".*route="\/health".*status_code="200"/);
     });
 
     test('should track request latency histogram', async () => {
@@ -164,9 +164,9 @@ describe('Prometheus Metrics Endpoint', () => {
       const metricsText = response.text;
       
       // Should have histogram buckets and sum/count
-      expect(metricsText).toContain('stellar_tags_http_request_duration_seconds_bucket');
-      expect(metricsText).toContain('stellar_tags_http_request_duration_seconds_sum');
-      expect(metricsText).toContain('stellar_tags_http_request_duration_seconds_count');
+      expect(metricsText).toContain('soroban_pay_http_request_duration_seconds_bucket');
+      expect(metricsText).toContain('soroban_pay_http_request_duration_seconds_sum');
+      expect(metricsText).toContain('soroban_pay_http_request_duration_seconds_count');
     });
 
     test('should include correct labels (method, route, status_code)', async () => {
@@ -199,7 +199,7 @@ describe('Prometheus Metrics Endpoint', () => {
 
       for (const le of ['0.01', '0.05', '0.1', '0.5', '1', '5', '+Inf']) {
         expect(metricsText).toMatch(
-          new RegExp(`stellar_tags_http_request_duration_seconds_bucket\\{.*le="${le.replace('+', '\\+')}"`),
+          new RegExp(`soroban_pay_http_request_duration_seconds_bucket\\{.*le="${le.replace('+', '\\+')}"`),
         );
       }
     });
@@ -238,10 +238,10 @@ describe('Prometheus Metrics Endpoint', () => {
       // Both the sum (with a real duration value) and the count must be present
       // for the duration histogram after requests are made.
       expect(metricsText).toMatch(
-        /stellar_tags_http_request_duration_seconds_count\{.*method="GET".*\} [1-9]\d*/,
+        /soroban_pay_http_request_duration_seconds_count\{.*method="GET".*\} [1-9]\d*/,
       );
       expect(metricsText).toMatch(
-        /stellar_tags_http_request_duration_seconds_count\{.*method="POST".*\} [1-9]\d*/,
+        /soroban_pay_http_request_duration_seconds_count\{.*method="POST".*\} [1-9]\d*/,
       );
     });
 
@@ -356,7 +356,7 @@ describe('Prometheus Metrics Endpoint', () => {
       const metricsResponse = await request(app).get('/metrics');
       const metricsText = metricsResponse.text;
       
-      expect(metricsText).toContain('stellar_tags_http_requests_total');
+      expect(metricsText).toContain('soroban_pay_http_requests_total');
       expect(metricsText).toMatch(/route="\/health"/);
     });
 
@@ -366,7 +366,7 @@ describe('Prometheus Metrics Endpoint', () => {
       const metricsResponse = await request(app).get('/metrics');
       const metricsText = metricsResponse.text;
       
-      expect(metricsText).toContain('stellar_tags_http_requests_total');
+      expect(metricsText).toContain('soroban_pay_http_requests_total');
       expect(metricsText).toMatch(/route="\/api\/v1\/time"/);
     });
 
@@ -377,9 +377,9 @@ describe('Prometheus Metrics Endpoint', () => {
       const metricsText = metricsResponse.text;
       
       // Should have histogram with actual duration measurements
-      expect(metricsText).toContain('stellar_tags_http_request_duration_seconds_sum');
+      expect(metricsText).toContain('soroban_pay_http_request_duration_seconds_sum');
       // Verify the sum contains a numeric value
-      expect(metricsText).toMatch(/stellar_tags_http_request_duration_seconds_sum{.*}.*[\d.]+/);
+      expect(metricsText).toMatch(/soroban_pay_http_request_duration_seconds_sum{.*}.*[\d.]+/);
     });
   });
 
@@ -402,15 +402,15 @@ describe('Prometheus Metrics Endpoint', () => {
       const metricsText = response.text;
       
       // Check for help text
-      expect(metricsText).toContain('# HELP stellar_tags_http_requests_total');
+      expect(metricsText).toContain('# HELP soroban_pay_http_requests_total');
       expect(metricsText).toContain('Total number of HTTP requests');
       
-      expect(metricsText).toContain('# HELP stellar_tags_http_request_duration_seconds');
+      expect(metricsText).toContain('# HELP soroban_pay_http_request_duration_seconds');
       expect(metricsText).toContain('HTTP request duration in seconds');
       
       // Check for type declarations
-      expect(metricsText).toContain('# TYPE stellar_tags_http_requests_total counter');
-      expect(metricsText).toContain('# TYPE stellar_tags_http_request_duration_seconds histogram');
+      expect(metricsText).toContain('# TYPE soroban_pay_http_requests_total counter');
+      expect(metricsText).toContain('# TYPE soroban_pay_http_request_duration_seconds histogram');
     });
   });
 });

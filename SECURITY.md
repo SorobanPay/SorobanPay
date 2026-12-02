@@ -1,6 +1,6 @@
 # Security Policy
 
-Stellar Tags is a public-facing payment platform, and we take the security of our
+SorobanPay is a public-facing payment platform, and we take the security of our
 users and their funds seriously. This document explains which versions are
 supported, how to report a vulnerability responsibly, and what you can expect
 from us after you do.
@@ -27,10 +27,10 @@ users at risk.
 Instead, report vulnerabilities privately using either of the following:
 
 1. **GitHub Private Security Advisory (preferred)** — use the
-   ["Report a vulnerability"](https://github.com/Stellar-Tags/Stellar-Tags/security/advisories/new)
+   ["Report a vulnerability"](https://github.com/SorobanPay/SorobanPay/security/advisories/new)
    button on the repository's **Security** tab. This keeps the report private
    and lets us collaborate on a fix and advisory in one place.
-2. **Email** — send your report to **security@stellartags.dev**.
+2. **Email** — send your report to **security@sorobanpay.dev**.
 
 ### What to include
 
@@ -66,8 +66,8 @@ but we cannot offer monetary rewards at this time.
 
 ## Scope
 
-This policy applies to the Stellar Tags repository, including the frontend,
+This policy applies to the SorobanPay repository, including the frontend,
 backend, and Soroban contracts. Vulnerabilities in third-party dependencies
 should be reported upstream, though we appreciate a heads-up if they affect us.
 
-Thank you for helping keep Stellar Tags and its users safe.
+Thank you for helping keep SorobanPay and its users safe.

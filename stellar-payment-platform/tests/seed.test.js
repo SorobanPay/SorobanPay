@@ -395,8 +395,8 @@ describe('assertSeedable', () => {
   });
 
   test('accepts the local URLs from .env.example and docker-compose', () => {
-    expect(isLocalDatabase('postgresql://postgres:postgres@localhost:5432/stellar_tags')).toBe(true);
-    expect(isLocalDatabase('postgresql://postgres:postgres@postgres:5432/stellar_tags')).toBe(true);
+    expect(isLocalDatabase('postgresql://postgres:postgres@localhost:5432/soroban_pay')).toBe(true);
+    expect(isLocalDatabase('postgresql://postgres:postgres@postgres:5432/soroban_pay')).toBe(true);
     expect(isLocalDatabase('postgresql://u:p@db.example.com:5432/prod')).toBe(false);
     expect(isLocalDatabase('not a url')).toBe(false);
   });
@@ -434,7 +434,7 @@ describe('assertSeedable', () => {
 // → writeSeedData.  The prismaClient module is mocked at the top of this file
 // (mockPrismaClient) so no real database is required.
 
-const LOCAL_DB_URL = 'postgresql://postgres:postgres@localhost:5432/stellar_tags_test';
+const LOCAL_DB_URL = 'postgresql://postgres:postgres@localhost:5432/soroban_pay_test';
 
 describe('seedDatabase', () => {
   let origDbUrl;

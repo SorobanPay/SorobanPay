@@ -2,7 +2,7 @@
 
 ## Changes Made
 
-This document summarizes the implementation of multi-signer threshold verification for the Stellar Tags platform.
+This document summarizes the implementation of multi-signer threshold verification for the SorobanPay platform.
 
 ## Files Created
 

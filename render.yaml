@@ -1,12 +1,12 @@
 databases:
-  - name: stellar-tags-db
-    databaseName: stellar_tags
-    user: stellar_tags
+  - name: soroban-pay-db
+    databaseName: soroban_pay
+    user: soroban_pay
     plan: basic-256mb
 
 services:
   - type: web
-    name: stellar-tags-api
+    name: soroban-pay-api
     runtime: docker
     dockerfilePath: ./Dockerfile-backend
     dockerContext: .
@@ -26,5 +26,5 @@ services:
         value: strict
       - key: DATABASE_URL
         fromDatabase:
-          name: stellar-tags-db
+          name: soroban-pay-db
           property: connectionString

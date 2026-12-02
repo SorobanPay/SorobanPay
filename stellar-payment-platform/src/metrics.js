@@ -3,11 +3,11 @@ const { getPoolMetrics } = require('./db-pool-monitor');
 
 // Collect default Node.js metrics (memory, CPU, event loop, etc.)
 const collectDefaultMetrics = client.collectDefaultMetrics;
-collectDefaultMetrics({ prefix: 'stellar_tags_' });
+collectDefaultMetrics({ prefix: 'soroban_pay_' });
 
 // Custom counter: total HTTP requests by method, route, status
 const httpRequestCounter = new client.Counter({
-  name: 'stellar_tags_http_requests_total',
+  name: 'soroban_pay_http_requests_total',
   help: 'Total number of HTTP requests',
   labelNames: ['method', 'route', 'status_code'],
 });
@@ -15,7 +15,7 @@ const httpRequestCounter = new client.Counter({
 // Custom histogram: request duration in seconds, bucketed for SLO work
 // (10ms, 50ms, 100ms, 500ms, 1s, 5s) so p50/p95/p99 latency can be derived.
 const httpRequestDuration = new client.Histogram({
-  name: 'stellar_tags_http_request_duration_seconds',
+  name: 'soroban_pay_http_request_duration_seconds',
   help: 'HTTP request duration in seconds',
   labelNames: ['method', 'route', 'status_code'],
   buckets: [0.01, 0.05, 0.1, 0.5, 1, 5],
@@ -60,7 +60,7 @@ function readPoolMetrics() {
 
 // Gauge: database connections currently open in the Prisma pool
 const dbPoolConnectionsOpen = new client.Gauge({
-  name: 'stellar_tags_db_pool_connections_open',
+  name: 'soroban_pay_db_pool_connections_open',
   help: 'Database connections currently open in the Prisma pool',
   async collect() {
     this.set((await readPoolMetrics()).size);
@@ -69,7 +69,7 @@ const dbPoolConnectionsOpen = new client.Gauge({
 
 // Gauge: open connections currently executing a query
 const dbPoolConnectionsBusy = new client.Gauge({
-  name: 'stellar_tags_db_pool_connections_busy',
+  name: 'soroban_pay_db_pool_connections_busy',
   help: 'Database connections currently executing a query',
   async collect() {
     this.set((await readPoolMetrics()).active);
@@ -78,7 +78,7 @@ const dbPoolConnectionsBusy = new client.Gauge({
 
 // Gauge: open connections not currently in use
 const dbPoolConnectionsIdle = new client.Gauge({
-  name: 'stellar_tags_db_pool_connections_idle',
+  name: 'soroban_pay_db_pool_connections_idle',
   help: 'Database connections open but not currently in use',
   async collect() {
     this.set((await readPoolMetrics()).idle);
@@ -87,7 +87,7 @@ const dbPoolConnectionsIdle = new client.Gauge({
 
 // Gauge: queries queued because every pooled connection is busy
 const dbPoolQueriesWaiting = new client.Gauge({
-  name: 'stellar_tags_db_pool_queries_waiting',
+  name: 'soroban_pay_db_pool_queries_waiting',
   help: 'Queries queued waiting for a free database connection',
   async collect() {
     this.set((await readPoolMetrics()).waiters);
@@ -97,7 +97,7 @@ const dbPoolQueriesWaiting = new client.Gauge({
 // Gauge: the shared Redis client holds a single connection, so this reports 1
 // while that connection is ready for commands and 0 otherwise.
 const redisConnectionsActive = new client.Gauge({
-  name: 'stellar_tags_redis_connections_active',
+  name: 'soroban_pay_redis_connections_active',
   help: 'Redis connections ready to accept commands (0 when unconfigured or disconnected)',
   collect() {
     this.set(redisSource?.isReady ? 1 : 0);

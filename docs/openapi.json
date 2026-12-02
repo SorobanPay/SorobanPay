@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Stellar Tags API",
+    "title": "SorobanPay API",
     "version": "1.0.0",
-    "description": "OpenAPI specification for the Stellar Tags API. Covers the documented endpoints for tags, addresses, activity, and stats.",
+    "description": "OpenAPI specification for the SorobanPay API. Covers the documented endpoints for tags, addresses, activity, and stats.",
     "license": {
       "name": "MIT"
     }
@@ -14,7 +14,7 @@
       "description": "Local development server"
     },
     {
-      "url": "https://api.stellartags.example",
+      "url": "https://api.sorobanpay.example",
       "description": "Production server"
     }
   ],

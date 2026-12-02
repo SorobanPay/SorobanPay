@@ -1,12 +1,12 @@
-# Stellar Tags — Dockerfile-backend Multi-Stage Refactor: Findings & Fix Report
+# SorobanPay — Dockerfile-backend Multi-Stage Refactor: Findings & Fix Report
 
-Repo: `madisonsc52-del/stellar-tags` · Fix validated on 2026-08-24 · Files changed: `Dockerfile-backend`, `.dockerignore`
+Repo: `madisonsc52-del/soroban-pay` · Fix validated on 2026-08-24 · Files changed: `Dockerfile-backend`, `.dockerignore`
 
 ---
 
 ## 1. The real problem (verified in the codebase)
 
-`Dockerfile-backend` (used by `render.yaml` to deploy the `stellar-tags-api` service) looked
+`Dockerfile-backend` (used by `render.yaml` to deploy the `soroban-pay-api` service) looked
 multi-stage but wasn't in any effective way:
 
 ```dockerfile
@@ -102,4 +102,4 @@ cannot run).
 - `Dockerfile-backend` — rewritten as a true two-stage build (see patch)
 - `.dockerignore` — test artifacts, data DBs, stray root files, `**/.env`
 
-Patch: `stellar-tags-multistage-fix.patch` (apply with `git apply`).
+Patch: `soroban-pay-multistage-fix.patch` (apply with `git apply`).

@@ -28,7 +28,7 @@ const WEBHOOK_RETRY_FACTOR = Number(process.env.WEBHOOK_RETRY_FACTOR) || 2;
 const WEBHOOK_RETRY_JITTER = 0.1;
 
 // Deprecated alias header; scheduled for removal.
-const WEBHOOK_SIGNATURE_ALIAS_HEADER = 'X-Stellar-Tags-Signature';
+const WEBHOOK_SIGNATURE_ALIAS_HEADER = 'X-SorobanPay-Signature';
 const WEBHOOK_SIGNATURE_ALIAS_REMOVAL_VERSION = 'v2.0.0';
 const WEBHOOK_SIGNATURE_ALIAS_REMOVAL_DATE = '2025-12-31';
 
@@ -359,7 +359,7 @@ const sendWebhook = async (url, payload, secret) => {
         [WEBHOOK_SIGNATURE_ALIAS_HEADER]: signature,
         'X-Webhook-Timestamp': timestamp,
         // Deprecation notice surfaced to the receiving server.
-        Deprecation: `X-Stellar-Tags-Signature; removal-version=${WEBHOOK_SIGNATURE_ALIAS_REMOVAL_VERSION}; removal-date=${WEBHOOK_SIGNATURE_ALIAS_REMOVAL_DATE}`,
+        Deprecation: `X-SorobanPay-Signature; removal-version=${WEBHOOK_SIGNATURE_ALIAS_REMOVAL_VERSION}; removal-date=${WEBHOOK_SIGNATURE_ALIAS_REMOVAL_DATE}`,
       },
       body: rawBody,
       signal: controller.signal,
@@ -823,7 +823,7 @@ const moveToDLQ = async (prisma, poolRunFn, webhook, lastError = null) => {
           eventId: payload.event_id,
           username: webhook.username,
           url: webhook.url,
-          lastError,
+          lastError: formattedLastError,
           movedAt: now.toISOString(),
         }),
       });

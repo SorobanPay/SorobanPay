@@ -1,12 +1,12 @@
 # Grafana Dashboard - DB Pool Monitoring
 
-This document describes the Grafana dashboard for monitoring the Stellar Tags
+This document describes the Grafana dashboard for monitoring the SorobanPay
 database connection pool and system resources.
 
 ## Prerequisites
 
 1. A running [Prometheus](https://prometheus.io/) instance scraping the
-   `/metrics` endpoint of the Stellar Tags server.
+   `/metrics` endpoint of the SorobanPay server.
 2. Grafana with the Prometheus datasource configured.
 
 ## Importing the Dashboard
@@ -45,8 +45,8 @@ curl -X POST http://localhost:3000/api/dashboards/import \
   }'
 ```
 
-The dashboard uid is `stellar-tags-db-pool` and can be accessed directly at
-`/d/stellar-tags-db-pool`.
+The dashboard uid is `soroban-pay-db-pool` and can be accessed directly at
+`/d/soroban-pay-db-pool`.
 
 ## Dashboard Panels
 
@@ -54,24 +54,24 @@ The dashboard uid is `stellar-tags-db-pool` and can be accessed directly at
 
 | Panel | Metric | Description |
 | --- | --- | --- |
-| Connection Pool State | `stellar_tags_db_pool_connections_{open,busy,idle}` | Time series showing open, busy, and idle connections over time. Yellow threshold at 15, red at 20. |
-| Queries Waiting for Connection | `stellar_tags_db_pool_queries_waiting` | Queries queued because all pooled connections are busy. Yellow at 5, red at 20. |
+| Connection Pool State | `soroban_pay_db_pool_connections_{open,busy,idle}` | Time series showing open, busy, and idle connections over time. Yellow threshold at 15, red at 20. |
+| Queries Waiting for Connection | `soroban_pay_db_pool_queries_waiting` | Queries queued because all pooled connections are busy. Yellow at 5, red at 20. |
 | Pool Open / Busy / Waiting (stat) | Same as above | Current values as single-stat panels for at-a-glance status. |
-| Redis Status | `stellar_tags_redis_connections_active` | `1` when Redis is connected, `0` otherwise. |
+| Redis Status | `soroban_pay_redis_connections_active` | `1` when Redis is connected, `0` otherwise. |
 
 ### HTTP Requests
 
 | Panel | Metric | Description |
 | --- | --- | --- |
-| Request Rate by Status | `stellar_tags_http_requests_total` | Requests per second grouped by `status_code`. Stacked bars: green (2xx), blue (3xx), yellow (4xx), red (5xx). |
-| Request Latency (p95 / p99) | `stellar_tags_http_request_duration_seconds` | Histogram quantiles per route. Yellow at 0.5s, red at 2s. |
+| Request Rate by Status | `soroban_pay_http_requests_total` | Requests per second grouped by `status_code`. Stacked bars: green (2xx), blue (3xx), yellow (4xx), red (5xx). |
+| Request Latency (p95 / p99) | `soroban_pay_http_request_duration_seconds` | Histogram quantiles per route. Yellow at 0.5s, red at 2s. |
 
 ### System Resources
 
 | Panel | Metric | Description |
 | --- | --- | --- |
-| Memory Usage | `stellar_tags_process_resident_memory_bytes`, `stellar_tags_nodejs_heap_size_used_bytes` | Resident memory and V8 heap usage. |
-| CPU Usage | `stellar_tags_process_cpu_user_seconds_total`, `stellar_tags_process_cpu_system_seconds_total` | User and system CPU time as a rate. |
+| Memory Usage | `soroban_pay_process_resident_memory_bytes`, `soroban_pay_nodejs_heap_size_used_bytes` | Resident memory and V8 heap usage. |
+| CPU Usage | `soroban_pay_process_cpu_user_seconds_total`, `soroban_pay_process_cpu_system_seconds_total` | User and system CPU time as a rate. |
 
 ## Template Variables
 
@@ -86,9 +86,9 @@ The dashboard uid is `stellar-tags-db-pool` and can be accessed directly at
 Create Grafana alerts on the following to catch pool exhaustion early:
 
 - **Connection Pool Exhaustion**: Alert when
-  `stellar_tags_db_pool_connections_busy / stellar_tags_db_pool_connections_open > 0.8`
+  `soroban_pay_db_pool_connections_busy / soroban_pay_db_pool_connections_open > 0.8`
   for 5 minutes.
-- **Queued Queries**: Alert when `stellar_tags_db_pool_queries_waiting > 0`
+- **Queued Queries**: Alert when `soroban_pay_db_pool_queries_waiting > 0`
   for 2 minutes.
-- **Redis Down**: Alert when `stellar_tags_redis_connections_active == 0` for
+- **Redis Down**: Alert when `soroban_pay_redis_connections_active == 0` for
   1 minute.

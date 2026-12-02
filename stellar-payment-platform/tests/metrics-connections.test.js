@@ -11,7 +11,7 @@ const poolGauges = (metricsText) =>
   Object.fromEntries(
     metricsText
       .split('\n')
-      .filter((line) => line.startsWith('stellar_tags_db_pool_') || line.startsWith('stellar_tags_redis_'))
+      .filter((line) => line.startsWith('soroban_pay_db_pool_') || line.startsWith('soroban_pay_redis_'))
       .map((line) => {
         const [name, value] = line.split(' ');
         return [name, Number(value)];
@@ -40,10 +40,10 @@ describe('Connection metrics', () => {
 
       const values = poolGauges(await getMetrics());
 
-      expect(values.stellar_tags_db_pool_connections_open).toBe(10);
-      expect(values.stellar_tags_db_pool_connections_busy).toBe(4);
-      expect(values.stellar_tags_db_pool_connections_idle).toBe(6);
-      expect(values.stellar_tags_db_pool_queries_waiting).toBe(2);
+      expect(values.soroban_pay_db_pool_connections_open).toBe(10);
+      expect(values.soroban_pay_db_pool_connections_busy).toBe(4);
+      expect(values.soroban_pay_db_pool_connections_idle).toBe(6);
+      expect(values.soroban_pay_db_pool_queries_waiting).toBe(2);
     });
 
     test('re-read the pool on each scrape', async () => {
@@ -78,16 +78,16 @@ describe('Connection metrics', () => {
 
       const values = poolGauges(await getMetrics());
 
-      expect(values.stellar_tags_db_pool_connections_open).toBe(0);
-      expect(values.stellar_tags_db_pool_connections_busy).toBe(0);
-      expect(values.stellar_tags_db_pool_connections_idle).toBe(0);
-      expect(values.stellar_tags_db_pool_queries_waiting).toBe(0);
+      expect(values.soroban_pay_db_pool_connections_open).toBe(0);
+      expect(values.soroban_pay_db_pool_connections_busy).toBe(0);
+      expect(values.soroban_pay_db_pool_connections_idle).toBe(0);
+      expect(values.soroban_pay_db_pool_queries_waiting).toBe(0);
     });
 
     test('report zero when no Prisma client is registered', async () => {
       const values = poolGauges(await getMetrics());
 
-      expect(values.stellar_tags_db_pool_connections_open).toBe(0);
+      expect(values.soroban_pay_db_pool_connections_open).toBe(0);
     });
   });
 
@@ -97,7 +97,7 @@ describe('Connection metrics', () => {
 
       const values = poolGauges(await getMetrics());
 
-      expect(values.stellar_tags_redis_connections_active).toBe(1);
+      expect(values.soroban_pay_redis_connections_active).toBe(1);
     });
 
     test('reports 0 while the client is connecting or disconnected', async () => {
@@ -105,7 +105,7 @@ describe('Connection metrics', () => {
 
       const values = poolGauges(await getMetrics());
 
-      expect(values.stellar_tags_redis_connections_active).toBe(0);
+      expect(values.soroban_pay_redis_connections_active).toBe(0);
     });
 
     test('reports 0 when Redis is not configured', async () => {
@@ -113,7 +113,7 @@ describe('Connection metrics', () => {
 
       const values = poolGauges(await getMetrics());
 
-      expect(values.stellar_tags_redis_connections_active).toBe(0);
+      expect(values.soroban_pay_redis_connections_active).toBe(0);
     });
   });
 
@@ -122,11 +122,11 @@ describe('Connection metrics', () => {
       const metricsText = await getMetrics();
 
       for (const name of [
-        'stellar_tags_db_pool_connections_open',
-        'stellar_tags_db_pool_connections_busy',
-        'stellar_tags_db_pool_connections_idle',
-        'stellar_tags_db_pool_queries_waiting',
-        'stellar_tags_redis_connections_active',
+        'soroban_pay_db_pool_connections_open',
+        'soroban_pay_db_pool_connections_busy',
+        'soroban_pay_db_pool_connections_idle',
+        'soroban_pay_db_pool_queries_waiting',
+        'soroban_pay_redis_connections_active',
       ]) {
         expect(metricsText).toContain(`# HELP ${name}`);
         expect(metricsText).toContain(`# TYPE ${name} gauge`);
@@ -136,10 +136,10 @@ describe('Connection metrics', () => {
     test('exposes memory and CPU metrics alongside them', async () => {
       const metricsText = await getMetrics();
 
-      expect(metricsText).toContain('stellar_tags_process_resident_memory_bytes');
-      expect(metricsText).toContain('stellar_tags_nodejs_heap_size_used_bytes');
-      expect(metricsText).toContain('stellar_tags_process_cpu_user_seconds_total');
-      expect(metricsText).toContain('stellar_tags_process_cpu_system_seconds_total');
+      expect(metricsText).toContain('soroban_pay_process_resident_memory_bytes');
+      expect(metricsText).toContain('soroban_pay_nodejs_heap_size_used_bytes');
+      expect(metricsText).toContain('soroban_pay_process_cpu_user_seconds_total');
+      expect(metricsText).toContain('soroban_pay_process_cpu_system_seconds_total');
     });
   });
 });

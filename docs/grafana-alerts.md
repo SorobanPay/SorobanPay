@@ -1,19 +1,19 @@
-# Grafana Alerting: `StellarTagsDBPoolWaiting`
+# Grafana Alerting: `SorobanPayDBPoolWaiting`
 
-This document explains how to import and configure the `StellarTagsDBPoolWaiting` alert in Grafana. The alert notifies operators when the database connection pool is saturated, i.e. when queries are waiting for a free pool connection.
+This document explains how to import and configure the `SorobanPayDBPoolWaiting` alert in Grafana. The alert notifies operators when the database connection pool is saturated, i.e. when queries are waiting for a free pool connection.
 
 ## Alert Overview
 
 | Property | Value |
 | --- | --- |
-| Alert name | `StellarTagsDBPoolWaiting` |
-| Metric | `stellar_tags_db_pool_queries_waiting` |
+| Alert name | `SorobanPayDBPoolWaiting` |
+| Metric | `soroban_pay_db_pool_queries_waiting` |
 | Condition | `> 5` |
 | Duration (`for`) | `30s` |
 | Severity | `warning` |
 | Summary | DB pool saturation: queries are waiting for a free connection |
 
-The metric `stellar_tags_db_pool_queries_waiting` is a gauge that tracks the number of queries currently waiting for a free connection from the database pool. A sustained value above `5` indicates pool saturation and imminent query timeouts.
+The metric `soroban_pay_db_pool_queries_waiting` is a gauge that tracks the number of queries currently waiting for a free connection from the database pool. A sustained value above `5` indicates pool saturation and imminent query timeouts.
 
 ## Option 1: Import the Prometheus Alerting Rule
 
@@ -55,14 +55,14 @@ If you prefer Grafana to evaluate the alert directly (no Prometheus rule file re
 ### 1. Create the alert rule
 
 1. Go to **Alerting → Alert rules → New alert rule**.
-2. **Rule name:** `StellarTagsDBPoolWaiting`
-3. **Folder:** choose or create a folder (e.g. `Stellar Tags`).
-4. **Evaluation group:** create a group (e.g. `stellar-tags-db`) with an evaluation interval of `10s` (must be shorter than the `30s` duration).
+2. **Rule name:** `SorobanPayDBPoolWaiting`
+3. **Folder:** choose or create a folder (e.g. `SorobanPay`).
+4. **Evaluation group:** create a group (e.g. `soroban-pay-db`) with an evaluation interval of `10s` (must be shorter than the `30s` duration).
 5. **Data source:** select your Prometheus data source.
 6. **Query:** enter the following PromQL:
 
    ```promql
-   stellar_tags_db_pool_queries_waiting
+   soroban_pay_db_pool_queries_waiting
    ```
 
 7. **Condition:** set the reducer to **Last** and the threshold to **Is above** `5`.
@@ -70,7 +70,7 @@ If you prefer Grafana to evaluate the alert directly (no Prometheus rule file re
 9. **Labels:** add `severity: warning` and `component: database`.
 10. **Annotations:**
     - **Summary:** `DB pool saturation: queries are waiting for a free connection`
-    - **Description:** `stellar_tags_db_pool_queries_waiting is {{ $values.A.Value }} (threshold 5) for more than 30s.`
+    - **Description:** `soroban_pay_db_pool_queries_waiting is {{ $values.A.Value }} (threshold 5) for more than 30s.`
 11. Click **Save rule and exit**.
 
 ### 2. Equivalent PromQL (for reference)
@@ -78,7 +78,7 @@ If you prefer Grafana to evaluate the alert directly (no Prometheus rule file re
 The rule fires when the gauge exceeds `5` for more than `30s`:
 
 ```promql
-stellar_tags_db_pool_queries_waiting > 5
+soroban_pay_db_pool_queries_waiting > 5
 ```
 
 ## Configure Notification Channels (Contact Points)
@@ -88,14 +88,14 @@ Notification delivery (Slack, PagerDuty, email, etc.) is an operator choice and 
 1. Go to **Alerting → Contact points → New contact point**.
 2. Choose an integration type (e.g. Slack, PagerDuty, Email, Webhook) and fill in the required settings.
 3. Go to **Alerting → Notification policies**.
-4. Add a policy that matches the alert label `severity=warning` (or `alertname=StellarTagsDBPoolWaiting`) and routes it to the contact point created above.
+4. Add a policy that matches the alert label `severity=warning` (or `alertname=SorobanPayDBPoolWaiting`) and routes it to the contact point created above.
 
 ## Testing the Alert
 
 You can validate the rule with a mock time series before relying on it in production:
 
 1. In Grafana **Explore**, select the Prometheus data source.
-2. Run the query `stellar_tags_db_pool_queries_waiting` and confirm the metric is being scraped.
+2. Run the query `soroban_pay_db_pool_queries_waiting` and confirm the metric is being scraped.
 3. To simulate a firing alert, temporarily lower the threshold to `0` in a test copy of the rule, or use a recording rule / test exporter that emits a value above `5`.
 4. Confirm the alert transitions to **Pending** and then **Firing** after `30s`.
 

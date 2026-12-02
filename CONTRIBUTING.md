@@ -1,6 +1,6 @@
-# Contributing to Stellar Tags
+# Contributing to SorobanPay
 
-Thanks for your interest in improving Stellar Tags! This guide walks you through the development workflow, conventions, and review process so you can get productive quickly.
+Thanks for your interest in improving SorobanPay! This guide walks you through the development workflow, conventions, and review process so you can get productive quickly.
 
 > **Security:** Please do not report security vulnerabilities through public issues or pull requests. See [SECURITY.md](SECURITY.md) for our responsible disclosure process.
 
@@ -14,8 +14,8 @@ Thanks for your interest in improving Stellar Tags! This guide walks you through
 
 1. Fork the repository and clone your fork:
    ```bash
-   git clone https://github.com/<your-username>/stellar-tags.git
-   cd stellar-tags
+   git clone https://github.com/<your-username>/soroban-pay.git
+   cd soroban-pay
    ```
 2. Install frontend dependencies:
    ```bash

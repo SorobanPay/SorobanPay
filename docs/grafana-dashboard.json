@@ -12,7 +12,7 @@
       }
     ]
   },
-  "description": "Monitors Prisma connection pool health, HTTP request performance, and system resources for the Stellar Tags payment platform.",
+  "description": "Monitors Prisma connection pool health, HTTP request performance, and system resources for the SorobanPay payment platform.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -87,19 +87,19 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_db_pool_connections_open{instance=~\"$instance\"}",
+          "expr": "soroban_pay_db_pool_connections_open{instance=~\"$instance\"}",
           "legendFormat": "Open",
           "refId": "A"
         },
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_db_pool_connections_busy{instance=~\"$instance\"}",
+          "expr": "soroban_pay_db_pool_connections_busy{instance=~\"$instance\"}",
           "legendFormat": "Busy",
           "refId": "B"
         },
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_db_pool_connections_idle{instance=~\"$instance\"}",
+          "expr": "soroban_pay_db_pool_connections_idle{instance=~\"$instance\"}",
           "legendFormat": "Idle",
           "refId": "C"
         }
@@ -155,7 +155,7 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_db_pool_queries_waiting{instance=~\"$instance\"}",
+          "expr": "soroban_pay_db_pool_queries_waiting{instance=~\"$instance\"}",
           "legendFormat": "Queries Waiting",
           "refId": "A"
         }
@@ -193,7 +193,7 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_db_pool_connections_open{instance=~\"$instance\"}",
+          "expr": "soroban_pay_db_pool_connections_open{instance=~\"$instance\"}",
           "legendFormat": "Open",
           "refId": "A"
         }
@@ -232,7 +232,7 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_db_pool_connections_busy{instance=~\"$instance\"}",
+          "expr": "soroban_pay_db_pool_connections_busy{instance=~\"$instance\"}",
           "legendFormat": "Busy",
           "refId": "A"
         }
@@ -270,7 +270,7 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_db_pool_queries_waiting{instance=~\"$instance\"}",
+          "expr": "soroban_pay_db_pool_queries_waiting{instance=~\"$instance\"}",
           "legendFormat": "Waiting",
           "refId": "A"
         }
@@ -310,7 +310,7 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_redis_connections_active{instance=~\"$instance\"}",
+          "expr": "soroban_pay_redis_connections_active{instance=~\"$instance\"}",
           "legendFormat": "Redis",
           "refId": "A"
         }
@@ -377,7 +377,7 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "sum by (status_code) (rate(stellar_tags_http_requests_total{instance=~\"$instance\"}[$__rate_interval]))",
+          "expr": "sum by (status_code) (rate(soroban_pay_http_requests_total{instance=~\"$instance\"}[$__rate_interval]))",
           "legendFormat": "{{status_code}}",
           "refId": "A"
         }
@@ -433,13 +433,13 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "histogram_quantile(0.95, sum by (le, route) (rate(stellar_tags_http_request_duration_seconds_bucket{instance=~\"$instance\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.95, sum by (le, route) (rate(soroban_pay_http_request_duration_seconds_bucket{instance=~\"$instance\"}[$__rate_interval])))",
           "legendFormat": "p95 {{route}}",
           "refId": "A"
         },
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "histogram_quantile(0.99, sum by (le, route) (rate(stellar_tags_http_request_duration_seconds_bucket{instance=~\"$instance\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.99, sum by (le, route) (rate(soroban_pay_http_request_duration_seconds_bucket{instance=~\"$instance\"}[$__rate_interval])))",
           "legendFormat": "p99 {{route}}",
           "refId": "B"
         }
@@ -501,13 +501,13 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_process_resident_memory_bytes{instance=~\"$instance\"}",
+          "expr": "soroban_pay_process_resident_memory_bytes{instance=~\"$instance\"}",
           "legendFormat": "Resident Memory",
           "refId": "A"
         },
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_nodejs_heap_size_used_bytes{instance=~\"$instance\"}",
+          "expr": "soroban_pay_nodejs_heap_size_used_bytes{instance=~\"$instance\"}",
           "legendFormat": "Heap Used",
           "refId": "B"
         }
@@ -562,13 +562,13 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "rate(stellar_tags_process_cpu_user_seconds_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "rate(soroban_pay_process_cpu_user_seconds_total{instance=~\"$instance\"}[$__rate_interval])",
           "legendFormat": "User",
           "refId": "A"
         },
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "rate(stellar_tags_process_cpu_system_seconds_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "rate(soroban_pay_process_cpu_system_seconds_total{instance=~\"$instance\"}[$__rate_interval])",
           "legendFormat": "System",
           "refId": "B"
         }
@@ -609,7 +609,7 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "stellar_tags_db_pool_queries_waiting{instance=~\"$instance\"}",
+          "expr": "soroban_pay_db_pool_queries_waiting{instance=~\"$instance\"}",
           "legendFormat": "Queries Waiting",
           "refId": "A"
         }
@@ -647,17 +647,17 @@
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "max(stellar_tags_db_pool_queries_waiting{instance=~\"$instance\"})",
+          "expr": "max(soroban_pay_db_pool_queries_waiting{instance=~\"$instance\"})",
           "legendFormat": "Max Waiting",
           "refId": "A"
         }
       ],
-      "title": "StellarTagsDBPoolWaiting",
+      "title": "SorobanPayDBPoolWaiting",
       "type": "stat"
     }
   ],
   "schemaVersion": 39,
-  "tags": ["stellar-tags", "prisma", "database", "monitoring"],
+  "tags": ["soroban-pay", "prisma", "database", "monitoring"],
   "templating": {
     "list": [
       {
@@ -678,13 +678,13 @@
         "allValue": ".*",
         "current": { "selected": true, "text": "All", "value": "$__all" },
         "datasource": { "type": "prometheus", "uid": "${datasource}" },
-        "definition": "label_values(stellar_tags_db_pool_connections_open, instance)",
+        "definition": "label_values(soroban_pay_db_pool_connections_open, instance)",
         "hide": 0,
         "includeAll": true,
         "multi": true,
         "name": "instance",
         "options": [],
-        "query": { "qryType": 1, "query": "label_values(stellar_tags_db_pool_connections_open, instance)" },
+        "query": { "qryType": 1, "query": "label_values(soroban_pay_db_pool_connections_open, instance)" },
         "refresh": 2,
         "regex": "",
         "skipUrlSync": false,
@@ -697,8 +697,8 @@
   "time": { "from": "now-6h", "to": "now" },
   "timepicker": {},
   "timezone": "browser",
-  "title": "Stellar Tags - DB Pool Monitoring",
-  "uid": "stellar-tags-db-pool",
+  "title": "SorobanPay - DB Pool Monitoring",
+  "uid": "soroban-pay-db-pool",
   "version": 1,
   "weekStart": ""
 }

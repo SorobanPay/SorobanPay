@@ -6,7 +6,7 @@ const originalSecret = process.env.JWT_SECRET;
 const TEST_SECRET = 'test-secret-'.repeat(6);
 
 process.env.JWT_SECRET = TEST_SECRET;
-process.env.JWT_ISSUER = 'stellar-tags';
+process.env.JWT_ISSUER = 'soroban-pay';
 
 const { signToken, verifyToken } = require('../src/utils/jwt');
 
@@ -54,14 +54,14 @@ describe('JWT utils', () => {
   it('signs tokens with the configured issuer', () => {
     const token = signToken({ sub: 'user-1' });
     const decoded = jwt.decode(token);
-    expect(decoded.iss).toBe('stellar-tags');
+    expect(decoded.iss).toBe('soroban-pay');
   });
 
   it('accepts a token with the correct issuer', () => {
     const token = signToken({ sub: 'user-1' });
     const payload = verifyToken(token);
     expect(payload.sub).toBe('user-1');
-    expect(payload.iss).toBe('stellar-tags');
+    expect(payload.iss).toBe('soroban-pay');
   });
 
   it('rejects a token with an incorrect issuer', () => {

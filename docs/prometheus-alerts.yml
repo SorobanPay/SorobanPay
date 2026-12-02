@@ -1,17 +1,17 @@
 groups:
-  - name: stellar-tags-db-pool
+  - name: soroban-pay-db-pool
     rules:
-      - alert: StellarTagsDBPoolWaiting
-        expr: stellar_tags_db_pool_queries_waiting > 5
+      - alert: SorobanPayDBPoolWaiting
+        expr: soroban_pay_db_pool_queries_waiting > 5
         for: 30s
         labels:
           severity: warning
-          service: stellar-tags
+          service: soroban-pay
           component: database
         annotations:
-          summary: "Stellar Tags DB pool saturation: queries waiting for a connection"
+          summary: "SorobanPay DB pool saturation: queries waiting for a connection"
           description: >-
-            The metric stellar_tags_db_pool_queries_waiting has been above 5 for
+            The metric soroban_pay_db_pool_queries_waiting has been above 5 for
             more than 30 seconds (current value: {{ $value }}). This indicates
             the database connection pool is saturated and queries are queuing
             for a free connection, which can lead to query timeouts and degraded

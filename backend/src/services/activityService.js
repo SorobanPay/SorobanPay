@@ -46,6 +46,8 @@ async function getAuditLogs(query = {}) {
 module.exports = {
   getAuditLogs,
   auditLogQuerySchema,
+};
+
 /**
  * @typedef {Object} ActivityEvent
  * @property {string} userId

@@ -22,7 +22,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONTRACT_DIR="$ROOT/payment_router"
 PACKAGE_DIR="$ROOT/packages/types"
-PACKAGE_NAME="@stellar-tags/payment-router"
+PACKAGE_NAME="@soroban-pay/payment-router"
 WASM_REL="target/wasm32-unknown-unknown/release/payment_router.wasm"
 
 # --- 1. Locate the CLI ------------------------------------------------------
@@ -84,7 +84,7 @@ const [pkgPath, name] = process.argv.slice(2);
 const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
 pkg.name = name;
 pkg.description =
-  "Auto-generated TypeScript client for the stellar-tags payment_router " +
+  "Auto-generated TypeScript client for the soroban-pay payment_router " +
   "Soroban contract. Generated from the contract ABI by " +
   "scripts/generate-bindings.sh \u2014 do not edit by hand.";
 pkg.exports = "./src/index.ts";

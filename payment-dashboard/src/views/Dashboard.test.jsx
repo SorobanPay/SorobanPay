@@ -33,7 +33,7 @@ vi.mock('@stellar/freighter-api', () => ({
 }));
 
 // ── Mock the generated contract client ──
-vi.mock('@stellar-tags/payment-router', () => {
+vi.mock('@soroban-pay/payment-router', () => {
   const RoutePayment = mockRoutePayment;
   class Client {
     // eslint-disable-next-line no-unused-vars

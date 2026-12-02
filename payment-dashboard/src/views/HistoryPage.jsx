@@ -1,9 +1,9 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import NetworkBadge from '../NetworkBadge';
 import ScrollToTop from '../ScrollToTop';
-import LoadingSpinner from '../LoadingSpinner';
+import LoadingSpinner from '../components/LoadingSpinner';
 import MobileNav from './MobileNav';
-import { NAV_STORAGE_KEY, formatShortAddress, useNavState, useWalletMenu } from './shared';
+import { HORIZON_BASE, NAV_STORAGE_KEY, formatShortAddress, useNavState, useWalletMenu } from './shared';
 
 /**
  * @typedef {Object} HistoryEntry

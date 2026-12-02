@@ -1,6 +1,6 @@
 # Webhook Signature Verification
 
-Every webhook POST sent by Stellar Tags includes an HMAC-SHA256 signature so
+Every webhook POST sent by SorobanPay includes an HMAC-SHA256 signature so
 merchants can confirm the request genuinely came from the platform and has not
 been tampered with in transit.
 
@@ -9,7 +9,7 @@ been tampered with in transit.
 | Header | Description |
 |---|---|
 | `X-Webhook-Signature` | Hex-encoded HMAC-SHA256 of `"<unix_ts>.<raw JSON body>"`, signed with the webhook secret. |
-| `X-Stellar-Tags-Signature` | Alias for `X-Webhook-Signature` — kept for backward compatibility. |
+| `X-SorobanPay-Signature` | Alias for `X-Webhook-Signature` — kept for backward compatibility. |
 | `X-Webhook-Timestamp` | Unix timestamp (seconds since epoch) of the delivery. Included in the signed string to prevent replay attacks. |
 
 > Prefer `X-Webhook-Signature` for new integrations.
@@ -35,7 +35,7 @@ over the raw body bytes, pass the payload as a JSON **string** exactly as it was
 sent over the wire:
 
 ```bash
-curl -X POST https://api.stellar-tags.example/api/v1/webhooks/verify-test \
+curl -X POST https://api.soroban-pay.example/api/v1/webhooks/verify-test \
   -H 'Content-Type: application/json' \
   -H 'X-Webhook-Signature: <hex-signature>' \
   -d '{

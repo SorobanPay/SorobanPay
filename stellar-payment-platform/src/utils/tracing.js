@@ -6,7 +6,7 @@ const { PrismaInstrumentation } = require('@prisma/instrumentation');
 const sdk = new NodeSDK({
   traceExporter: new ZipkinExporter({
     url: process.env.ZIPKIN_ENDPOINT || 'http://localhost:9411/api/v2/spans',
-    serviceName: 'stellar-tags-api',
+    serviceName: 'soroban-pay-api',
   }),
   instrumentations: [
     getNodeAutoInstrumentations({

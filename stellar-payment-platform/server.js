@@ -92,9 +92,9 @@ const swaggerOptions = {
   definition: {
     openapi: "3.0.0",
     info: {
-      title: "Stellar Tags API",
+      title: "SorobanPay API",
       version: "1.0.0",
-      description: "API for Stellar Tags",
+      description: "API for SorobanPay",
     },
     servers: [
       {
@@ -134,7 +134,7 @@ const envOrigins = process.env.CORS_ALLOWED_ORIGINS
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:3000",
-  "https://stellar-tags.vercel.app",
+  "https://soroban-pay.vercel.app",
   STELLAR_TAG_DOMAIN,
   process.env.VITE_API_BASE,
   ...envOrigins,

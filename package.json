@@ -1,8 +1,13 @@
 {
-  "name": "stellar-defi-backend",
+  "name": "sorobanpay-root",
   "version": "1.0.0",
   "description": "Backend API for Stellar DeFi application",
   "main": "src/index.js",
+  "workspaces": [
+    "payment-dashboard",
+    "stellar-payment-platform",
+    "packages/types"
+  ],
   "scripts": {
     "start": "npm --prefix stellar-payment-platform start",
     "lint": "eslint .",

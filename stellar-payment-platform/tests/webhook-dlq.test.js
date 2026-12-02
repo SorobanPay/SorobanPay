@@ -138,6 +138,24 @@ describe('moveToDLQ', () => {
   it('emits a warn log with the webhook and event ids on DLQ transition (#109)', async () => {
     const webhook = {
       id: 'wh-1',
+      username: 'alice',
+      url: 'https://example.com/hook',
+      secret: 'secret-abc',
+      failingSince: new Date(),
+    };
+
+    await moveToDLQ(prisma, async () => {}, webhook, new Error('boom'));
+
+    expect(logger.warn).toHaveBeenCalledWith(
+      'Webhook moved to DLQ',
+      expect.objectContaining({
+        webhookId: 'wh-1',
+        eventId: expect.stringContaining('dlq-wh-1-'),
+        lastError: 'boom',
+      }),
+    );
+  });
+
   it('moves an event to the DLQ after the fifth failed attempt', async () => {
     const webhook = {
       id: 'wh-exhausted',
@@ -152,8 +170,8 @@ describe('moveToDLQ', () => {
     expect(logger.warn).toHaveBeenCalledWith(
       'Webhook moved to DLQ',
       expect.objectContaining({
-        webhookId: 'wh-1',
-        eventId: expect.stringContaining('dlq-wh-1-'),
+        webhookId: 'wh-exhausted',
+        eventId: expect.stringContaining('dlq-wh-exhausted-'),
         lastError: 'boom',
       }),
     );

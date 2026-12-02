@@ -32,7 +32,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: stellar_tags
+      POSTGRES_DB: soroban_pay
     ports:
       # 127.0.0.1 only: reachable from the host, not from the network.
       - "127.0.0.1:5432:5432"
@@ -67,7 +67,7 @@ services:
     ports:
       - "5000:5000"
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/stellar_tags?schema=public
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/soroban_pay?schema=public
       REDIS_URL: redis://redis:6379
       PORT: "5000"
       LOG_DIR: /app/logs
@@ -103,7 +103,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: stellar_tags_test
+      POSTGRES_DB: soroban_pay_test
     # 5433 on the host so a dev postgres can stay up on 5432. Bound to
     # 127.0.0.1 so the test database is not reachable from the network.
     ports:
@@ -122,7 +122,7 @@ services:
       dockerfile: Dockerfile.test
     environment:
       PORT: "5001"
-      DATABASE_URL: postgresql://postgres:postgres@postgres-test:5432/stellar_tags_test?schema=public
+      DATABASE_URL: postgresql://postgres:postgres@postgres-test:5432/soroban_pay_test?schema=public
       # The seed script is idempotent: it upserts the same API keys on every
       # run, so the active key below is stable across restarts and re-seeds.
       # Tests read this to make authenticated requests.
